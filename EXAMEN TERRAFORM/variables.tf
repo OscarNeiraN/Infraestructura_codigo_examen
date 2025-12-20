@@ -1,6 +1,14 @@
-variable "aws_region" { type = string }
-variable "vpc_cidr"   { type = string }
+variable "aws_region" {
+  type    = string
+  default = "us-east-1"
+}
+
+variable "enable_network" { type = bool }
+variable "enable_compute" { type = bool }
+variable "create_db"      { type = bool }
+
 variable "project_name" { type = string }
+variable "vpc_cidr"     { type = string }
 
 variable "subnets_config" {
   type = map(object({
@@ -12,7 +20,7 @@ variable "subnets_config" {
 variable "instances_config" {
   type = map(object({
     subnet_key = string
-    ami        = string
+    #ami        = string
     type       = string
   }))
 }
